@@ -14,7 +14,7 @@ export async function generateStaticParams() {
 export function generateMetadata({ params }) {
   let post = getBlogPosts().find((post) => post.slug === params.slug);
   if (!post) {
-    return;
+    return null;
   }
 
   let {
@@ -52,7 +52,7 @@ export function generateMetadata({ params }) {
 }
 
 export default async function Blog(data) {
-  const params = await data.params
+  const params = await data.params;
   let post = getBlogPosts().find((post) => post.slug === params.slug);
 
   if (!post) {
