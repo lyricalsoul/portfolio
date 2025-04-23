@@ -1,5 +1,5 @@
 let lastRequest: { date: number; track: any } = { date: 0, track: {} };
-const TTL = 30 * 1000; // 30 seconds
+const TTL = 10 * 1000; // 30 seconds
 
 const getNowPlaying = async () => {
   if (

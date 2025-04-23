@@ -1,8 +1,7 @@
 import { BlogPosts } from "app/components/posts";
-import { PlayingAnimation } from "./components/playing";
-import Image from "next/image";
 import { NowPlaying } from "./components/playing-card";
 
+const TTL = 10 * 1000; // 30 seconds
 let lastRequest: { date: number; track: any } = { date: 0, track: {} };
 const getNowPlaying = async () => {
   if (
