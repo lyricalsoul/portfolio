@@ -13,7 +13,7 @@
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
     "geist": "1.7.2",
-    "next": "canary",
+    "next": "16.2.9",
     "next-mdx-remote": "^6.0.0",
     "postcss": "^8.5.15",
     "react": "19.2.7",
