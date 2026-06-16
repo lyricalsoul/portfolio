@@ -15,6 +15,7 @@ export function BlogPosts() {
           }
           return 1;
         })
+        .filter((a) => !a.metadata.hideFromHome)
         .map((post) => (
           <Link
             key={post.slug}

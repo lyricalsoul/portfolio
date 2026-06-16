@@ -36,8 +36,7 @@ export default function Footer() {
       <ul className="font-sm mt-8 flex flex-col space-x-0 space-y-2 text-neutral-600 md:flex-row md:space-x-4 md:space-y-0 dark:text-neutral-300">
         <ActionItem url="/rss" title="rss" />
         <ActionItem url="https://github.com/lyricalsoul" title="github" />
-        <ActionItem url="https://vercel.com/templates/next.js/portfolio-starter-kit" title={"view source"} />
-        <ActionItem url={"mailto:rmartins@bowdoin.edu"} title={"e-mail"} />
+        <ActionItem url={"mailto:r.ribeiromartins@bowdoin.edu"} title={"e-mail"} />
           <ActionItem url={"https://last.fm/user/blueslimee"} title={"last.fm"} />
       </ul>
       <p className="mt-8 text-neutral-600 dark:text-neutral-300">

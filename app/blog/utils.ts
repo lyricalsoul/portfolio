@@ -6,6 +6,7 @@ type Metadata = {
   publishedAt: string
   summary: string
   image?: string
+  hideFromHome?: boolean
 }
 
 function parseFrontmatter(fileContent: string) {

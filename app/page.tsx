@@ -21,8 +21,9 @@ const getNowPlaying = async () => {
     },
   })
     .then((res) => res.json())
-    .then((a) => Promise.resolve(a.recenttracks.track[0]))
+    .then((a) => Promise.resolve(a.recenttracks?.track?.[0]) )
     .then((a) => {
+      if (!a) return Promise.resolve(null)
       const payload = {
         title: a.name,
         artist: a.artist?.["#text"],
@@ -37,7 +38,7 @@ const getNowPlaying = async () => {
 };
 
 export default async function Page() {
-  const dob = new Date("2006-08-24");
+  const dob = new Date("2006-08-01");
   const today = new Date();
   const track = await getNowPlaying();
 
@@ -54,16 +55,15 @@ export default async function Page() {
       </h1>
       <p className="mb-4">
         {`hey there. my name is renan, i am ${age} years old, brazilian, currently living in maine.
-          i am a computer science & physics major at bowdoin college.
-          i also work at an agricultural software company, tarken.
-          my passions include music, technology, nuclear physics, and being around nature.
-          when i am not doing any of those, i am probably at
+          i am a computer science & music major at bowdoin college.
+          my passions include IDM, macOS internals, telecommunications, analyzing weird operating systems, and being in nature.
+          when i am not doing any of those, i am probably coding some project.
           `}
-        <a href="https://wbor.org">WBOR</a>.
       </p>
+      {track &&
       <div className="mb-4">
         <NowPlaying initialTrack={track} />
-      </div>
+      </div>}
       <div className="my-8">
         <BlogPosts />
       </div>

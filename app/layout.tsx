@@ -16,8 +16,8 @@ export const metadata: Metadata = {
   },
   description: "This is my portfolio.",
   openGraph: {
-    title: "Renan's Blog",
-    description: "a little blog where I can rant freely",
+    title: "renan martins",
+    description: "welcome to my space on the internet",
     url: baseUrl,
     siteName: "renan's blog",
     locale: "en_US",
