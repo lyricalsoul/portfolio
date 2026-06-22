@@ -1,40 +1,21 @@
 import { BlogPosts } from "app/components/posts";
 import { NowPlaying } from "./components/playing-card";
 
-const TTL = 10 * 1000; // 30 seconds
-let lastRequest: { date: number; track: any } = { date: 0, track: {} };
 const getNowPlaying = async () => {
-  if (
-    lastRequest.date &&
-    Date.now() - lastRequest.date < TTL &&
-    lastRequest.track
-  ) {
-    return Promise.resolve(lastRequest.track);
-  }
-  lastRequest.date = new Date().getTime();
-
   const path = `?method=user.getrecenttracks&user=blueslimee&api_key=${process.env.FM_API_KEY}&format=json`;
-  return fetch(`http://ws.audioscrobbler.com/2.0/${path}`, {
-    method: "GET",
-    headers: {
-      "Content-Type": "application/json",
-    },
-  })
-    .then((res) => res.json())
-    .then((a) => Promise.resolve(a.recenttracks?.track?.[0]) )
-    .then((a) => {
-      if (!a) return Promise.resolve(null)
-      const payload = {
-        title: a.name,
-        artist: a.artist?.["#text"],
-        album: a.album?.["#text"],
-        url: a.url,
-        cover: a.image?.[2]?.["#text"],
-        nowPlaying: a?.["@attr"]?.nowplaying,
-      };
-      lastRequest.track = payload;
-      return Promise.resolve(payload);
-    });
+  const res = await fetch(`http://ws.audioscrobbler.com/2.0/${path}`, {
+    cache: "no-store",
+  });
+  const a = (await res.json()).recenttracks?.track?.[0];
+  if (!a) return null;
+  return {
+    title: a.name,
+    artist: a.artist?.["#text"],
+    album: a.album?.["#text"],
+    url: a.url,
+    cover: a.image?.[2]?.["#text"],
+    nowPlaying: a?.["@attr"]?.nowplaying,
+  };
 };
 
 export default async function Page() {

@@ -18,9 +18,9 @@ export function NowPlaying({ initialTrack }: { initialTrack: any }) {
             } catch (error) {
                 console.error("Error fetching now playing data:", error);
             }
-        }, 30000); // Update every 30 seconds
+        }, 30000);
 
-        return () => clearInterval(interval); // Cleanup on unmount
+        return () => clearInterval(interval);
     }, []);
 
     return (
