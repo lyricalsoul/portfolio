@@ -15,7 +15,7 @@
     "geist": "1.7.2",
     "next": "16.2.9",
     "next-mdx-remote": "^6.0.0",
-    "postcss": "^8.5.15",
+    "postcss": "^8.5.10",
     "react": "19.2.7",
     "react-dom": "19.2.7",
     "sass": "^1.101.0",
