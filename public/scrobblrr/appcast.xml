@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+    <channel>
+      <title>Scrobblrr Changelog</title>
+      <item>
+        <title>Scrobblrr 1.0-rc2</title>
+        <sparkle:version>1</sparkle:version>
+        <sparkle:shortVersionString>1.0-rc2</sparkle:shortVersionString>
+        <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+        <description><![CDATA[
+          <p>This is the second release candidate for Scrobblrr!</p>
+          <ul>
+            <li><strong>Discord Rich Presence support:</strong> on macOS, Scrobblrr will automatically broadcast what you are listening to. This can be turned off on the app settings (⌘ + ,)</li>
+            <li><strong>Faster updates to last.fm:</strong> Less time waiting for the app to fetch track info from last.fm</li>
+            <li><strong>Stable image generation service:</strong> The collage section now uses a shiny, brand-new Musicorum server for faster collage generation. Yay!</li>
+            <li><strong>Sparkle updates:</strong> Updating Scrobblrr is now super easy - we are using Sparkle, a pretty sweet update framework.</li>
+          </ul>
+          <p>For iOS, join the TestFlight group: <a href="https://testflight.apple.com/join/tAWM91xV">https://testflight.apple.com/join/tAWM91xV</a></p>
+        ]]></description>
+        <enclosure
+          url="https://github.com/lyricalsoul/Scrobblrr/releases/download/1.0-rc2/Scrobblrr.zip"
+          sparkle:edSignature="TLxt6qlm5OnyW5w+X5SNMQHSbeWWQi8F2K7FQu6JfQ3gJVIlUNTCCTBM/yD0SBpgJ3wvbN2lMbEVQndHDZuzBw=="
+          length="5727635"
+          type="application/octet-stream" />
+      </item>
+    </channel>
+</rss>
