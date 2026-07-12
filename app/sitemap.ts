@@ -1,5 +1,7 @@
 import { getBlogPosts } from 'app/(blog)/blog/utils'
 
+export const dynamic = 'force-dynamic'
+
 export const baseUrl = 'https://portfolio-blog-starter.vercel.app'
 
 export default async function sitemap() {

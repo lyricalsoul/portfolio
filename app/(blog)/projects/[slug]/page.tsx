@@ -3,6 +3,8 @@ import { RichText } from "@payloadcms/richtext-lexical/react";
 import { getProjectBySlug } from "app/(blog)/projects/utils";
 import { baseUrl } from "app/sitemap";
 
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata({ params }) {
   const slug = await params.slug;
   let project = await getProjectBySlug(slug);

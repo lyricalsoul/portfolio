@@ -1,6 +1,8 @@
 import ProjectCard from "app/components/project-card";
 import { getProjects } from "./utils";
 
+export const dynamic = "force-dynamic";
+
 export default async function Projects() {
   const projects = (await getProjects()).filter((p) => !p.hidden);
 

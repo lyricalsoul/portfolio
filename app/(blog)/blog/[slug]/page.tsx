@@ -1,15 +1,10 @@
 import { notFound } from "next/navigation";
 import { RichText } from "@payloadcms/richtext-lexical/react";
-import { formatDate, getBlogPostBySlug, getBlogPosts } from "app/(blog)/blog/utils";
+import { formatDate, getBlogPostBySlug } from "app/(blog)/blog/utils";
 import { baseUrl } from "app/sitemap";
 
-export async function generateStaticParams() {
-  let posts = await getBlogPosts();
 
-  return posts.map((post) => ({
-    slug: post.slug,
-  }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }) {
   const slug = await params.slug
