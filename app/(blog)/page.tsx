@@ -2,6 +2,7 @@ import Link from "next/link";
 import { BlogPosts } from "app/components/posts";
 import { NowPlaying } from "../components/playing-card";
 import ProjectCard from "app/components/project-card";
+import { mediaSrc } from "app/lib/media";
 import { getProjects } from "./projects/utils";
 
 const getNowPlaying = async () => {
@@ -69,7 +70,7 @@ export default async function Page() {
                 title={project.title}
                 summary={project.summary}
                 url={project.url}
-                image={typeof project.image === "object" ? project.image?.url : undefined}
+                image={mediaSrc(project.image)}
               />
             ))}
           </div>

@@ -1,4 +1,5 @@
 import ProjectCard from "app/components/project-card";
+import { mediaSrc } from "app/lib/media";
 import { getProjects } from "./utils";
 
 export const dynamic = "force-dynamic";
@@ -19,7 +20,7 @@ export default async function Projects() {
             title={project.title}
             summary={project.summary}
             url={project.url}
-            image={typeof project.image === "object" ? project.image?.url : undefined}
+            image={mediaSrc(project.image)}
           />
         ))}
       </div>
