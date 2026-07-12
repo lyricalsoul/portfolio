@@ -1,18 +1,19 @@
 import { notFound } from "next/navigation";
-import { CustomMDX } from "app/components/mdx";
-import { getProjects } from "app/(blog)/projects/utils";
+import { RichText } from "@payloadcms/richtext-lexical/react";
+import { getProjectBySlug } from "app/(blog)/projects/utils";
 import { baseUrl } from "app/sitemap";
 
 export async function generateMetadata({ params }) {
   const slug = await params.slug;
-  let project = getProjects().find((project) => project.slug === slug);
+  let project = await getProjectBySlug(slug);
   if (!project) {
     return null;
   }
 
-  let { title, summary: description, image } = project.metadata;
-  let ogImage = image
-    ? image
+  let { title, summary: description, image } = project;
+  let imageUrl = typeof image === "object" ? image?.url : undefined;
+  let ogImage = imageUrl
+    ? imageUrl
     : `${baseUrl}/og?title=${encodeURIComponent(title)}`;
 
   return {
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }) {
 
 export default async function Project(data) {
   const params = await data.params;
-  let project = getProjects().find((project) => project.slug === params.slug);
+  let project = await getProjectBySlug(params.slug);
 
   if (!project) {
     notFound();
@@ -45,14 +46,16 @@ export default async function Project(data) {
   return (
     <section>
       <h1 className="title font-semibold text-2xl tracking-tighter">
-        {project.metadata.title}
+        {project.title}
       </h1>
       <p className="mt-2 mb-8 text-neutral-600 dark:text-neutral-400">
-        {project.metadata.summary}
+        {project.summary}
       </p>
-      <article className="prose">
-        <CustomMDX source={project.content} />
-      </article>
+      {Boolean(project.content) && (
+        <article className="prose">
+          <RichText data={project.content as any} />
+        </article>
+      )}
     </section>
   );
 }

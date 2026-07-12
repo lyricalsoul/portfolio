@@ -1,58 +1,35 @@
-import fs from 'fs'
-import path from 'path'
+import { getPayload } from 'payload'
+import config from '@payload-config'
 
-type Metadata = {
+export type Project = {
+  id: string
   title: string
-  summary: string
+  slug: string
+  summary?: string
   url: string
   github?: string
-  image?: string
-  featured?: string
-  hidden?: string
+  image?: { url?: string } | string | null
+  content?: unknown
+  featured?: boolean | null
+  hidden?: boolean | null
 }
 
-function parseFrontmatter(fileContent: string) {
-  let frontmatterRegex = /---\s*([\s\S]*?)\s*---/
-  let match = frontmatterRegex.exec(fileContent)
-  let frontMatterBlock = match![1]
-  let content = fileContent.replace(frontmatterRegex, '').trim()
-  let frontMatterLines = frontMatterBlock.trim().split('\n')
-  let metadata: Partial<Metadata> = {}
-
-  frontMatterLines.forEach((line) => {
-    let [key, ...valueArr] = line.split(': ')
-    let value = valueArr.join(': ').trim()
-    value = value.replace(/^['"](.*)['"]$/, '$1') // remove quotes
-    // @ts-ignore
-    metadata[key.trim() as keyof Metadata] = value
+export async function getProjects(): Promise<Project[]> {
+  const payload = await getPayload({ config })
+  const result = await payload.find({
+    collection: 'projects',
+    sort: '-createdAt',
+    limit: 0,
   })
-
-  return { metadata: metadata as Metadata, content }
+  return result.docs as unknown as Project[]
 }
 
-function getMDXFiles(dir) {
-  return fs.readdirSync(dir).filter((file) => path.extname(file) === '.mdx')
-}
-
-function readMDXFile(filePath) {
-  let rawContent = fs.readFileSync(filePath, 'utf-8')
-  return parseFrontmatter(rawContent)
-}
-
-function getMDXData(dir) {
-  let mdxFiles = getMDXFiles(dir)
-  return mdxFiles.map((file) => {
-    let { metadata, content } = readMDXFile(path.join(dir, file))
-    let slug = path.basename(file, path.extname(file))
-
-    return {
-      metadata,
-      slug,
-      content,
-    }
+export async function getProjectBySlug(slug: string): Promise<Project | null> {
+  const payload = await getPayload({ config })
+  const result = await payload.find({
+    collection: 'projects',
+    where: { slug: { equals: slug } },
+    limit: 1,
   })
-}
-
-export function getProjects() {
-  return getMDXData(path.join(process.cwd(), 'app', '(blog)', 'projects', 'posts'))
+  return (result.docs[0] as unknown as Project) ?? null
 }

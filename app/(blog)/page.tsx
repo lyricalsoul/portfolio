@@ -25,9 +25,7 @@ export default async function Page() {
   const dob = new Date("2006-08-01");
   const today = new Date();
   const track = await getNowPlaying();
-  const featuredProjects = getProjects().filter(
-    (p) => p.metadata.featured === "true",
-  );
+  const featuredProjects = (await getProjects()).filter((p) => p.featured);
 
   let age = today.getFullYear() - dob.getFullYear();
   const monthDiff = today.getMonth() - dob.getMonth();
@@ -68,10 +66,10 @@ export default async function Page() {
             {featuredProjects.map((project) => (
               <ProjectCard
                 key={project.slug}
-                title={project.metadata.title}
-                summary={project.metadata.summary}
-                url={project.metadata.url}
-                image={project.metadata.image}
+                title={project.title}
+                summary={project.summary}
+                url={project.url}
+                image={typeof project.image === "object" ? project.image?.url : undefined}
               />
             ))}
           </div>

@@ -1,58 +1,36 @@
-import fs from 'fs'
-import path from 'path'
+import { getPayload } from 'payload'
+import config from '@payload-config'
 
-type Metadata = {
+export type Post = {
+  id: string
   title: string
+  slug: string
+  summary?: string
+  image?: { url?: string } | string | null
+  content: unknown
   publishedAt: string
-  summary: string
-  image?: string
-  hideFromHome?: boolean
+  hideFromHome?: boolean | null
 }
 
-function parseFrontmatter(fileContent: string) {
-  let frontmatterRegex = /---\s*([\s\S]*?)\s*---/
-  let match = frontmatterRegex.exec(fileContent)
-  let frontMatterBlock = match![1]
-  let content = fileContent.replace(frontmatterRegex, '').trim()
-  let frontMatterLines = frontMatterBlock.trim().split('\n')
-  let metadata: Partial<Metadata> = {}
-
-  frontMatterLines.forEach((line) => {
-    let [key, ...valueArr] = line.split(': ')
-    let value = valueArr.join(': ').trim()
-    value = value.replace(/^['"](.*)['"]$/, '$1') // remove quotes
-    // @ts-ignore
-    metadata[key.trim() as keyof Metadata] = value
+export async function getBlogPosts(): Promise<Post[]> {
+  const payload = await getPayload({ config })
+  const result = await payload.find({
+    collection: 'posts',
+    where: { _status: { equals: 'published' } },
+    sort: '-publishedAt',
+    limit: 0,
   })
-
-  return { metadata: metadata as Metadata, content }
+  return result.docs as unknown as Post[]
 }
 
-function getMDXFiles(dir) {
-  return fs.readdirSync(dir).filter((file) => path.extname(file) === '.mdx')
-}
-
-function readMDXFile(filePath) {
-  let rawContent = fs.readFileSync(filePath, 'utf-8')
-  return parseFrontmatter(rawContent)
-}
-
-function getMDXData(dir) {
-  let mdxFiles = getMDXFiles(dir)
-  return mdxFiles.map((file) => {
-    let { metadata, content } = readMDXFile(path.join(dir, file))
-    let slug = path.basename(file, path.extname(file))
-
-    return {
-      metadata,
-      slug,
-      content,
-    }
+export async function getBlogPostBySlug(slug: string): Promise<Post | null> {
+  const payload = await getPayload({ config })
+  const result = await payload.find({
+    collection: 'posts',
+    where: { slug: { equals: slug }, _status: { equals: 'published' } },
+    limit: 1,
   })
-}
-
-export function getBlogPosts() {
-  return getMDXData(path.join(process.cwd(), 'app', '(blog)', 'blog', 'posts'))
+  return (result.docs[0] as unknown as Post) ?? null
 }
 
 export function formatDate(date: string, includeRelative = false) {

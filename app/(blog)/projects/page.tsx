@@ -1,8 +1,8 @@
 import ProjectCard from "app/components/project-card";
 import { getProjects } from "./utils";
 
-export default function Projects() {
-  const projects = getProjects().filter((p) => p.metadata.hidden !== "true");
+export default async function Projects() {
+  const projects = (await getProjects()).filter((p) => !p.hidden);
 
   return (
     <div>
@@ -14,10 +14,10 @@ export default function Projects() {
         {projects.map((project) => (
           <ProjectCard
             key={project.slug}
-            title={project.metadata.title}
-            summary={project.metadata.summary}
-            url={project.metadata.url}
-            image={project.metadata.image}
+            title={project.title}
+            summary={project.summary}
+            url={project.url}
+            image={typeof project.image === "object" ? project.image?.url : undefined}
           />
         ))}
       </div>

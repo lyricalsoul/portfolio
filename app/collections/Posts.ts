@@ -20,5 +20,7 @@ export const Posts: CollectionConfig = {
     { name: 'summary', type: 'text' },
     { name: 'image', type: 'upload', relationTo: 'media' },
     { name: 'content', type: 'richText' },
+    { name: 'publishedAt', type: 'date', required: true, defaultValue: () => new Date().toISOString() },
+    { name: 'hideFromHome', type: 'checkbox', defaultValue: false },
   ],
 }

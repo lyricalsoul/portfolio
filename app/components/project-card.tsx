@@ -3,7 +3,7 @@ import Image from "next/image";
 
 type ProjectCardProps = {
   title: string;
-  summary: string;
+  summary?: string;
   url: string;
   image?: string;
 };
