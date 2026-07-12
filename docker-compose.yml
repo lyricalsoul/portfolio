@@ -10,6 +10,8 @@ services:
       OIDC_CLIENT_ID: ${OIDC_CLIENT_ID}
       OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET}
       OIDC_APP_URL: ${OIDC_APP_URL}
+    volumes:
+      - media-data:/app/media
     depends_on:
       postgres:
         condition: service_healthy
@@ -30,3 +32,4 @@ services:
 
 volumes:
   postgres-data:
+  media-data:
