@@ -1,0 +1,41 @@
+---
+title: 'Project Name'
+summary: 'one-line description shown on cards'
+url: '/projects/project-slug'
+image: '/projects/project-slug/cover.png'
+github: 'https://github.com/lyricalsoul/project-slug'
+featured: 'false'
+hidden: 'false'
+---
+
+Body content is optional — it's only rendered on the project's own page at
+`/projects/<slug>` (via `app/projects/[slug]/page.tsx`), not on the card.
+
+## Details
+
+Write whatever you want here: prose, `inline code`, code blocks, lists,
+blockquotes, links, and more images.
+
+<Image src="/projects/project-slug/screenshot.png" alt="screenshot" width={1200} height={675} />
+
+> A blockquote for callouts or pull quotes.
+
+See [`app/projects/posts/lab.mdx`](/projects/lab) for a live example of
+every supported element.
+
+## Comparison
+
+<Table
+  data={{
+    headers: ['Feature', 'v1', 'v2'],
+    rows: [
+      ['Speed', 'slow', 'fast'],
+      ['Platform', 'macOS', 'macOS + iOS'],
+    ],
+  }}
+/>
+
+Set `hidden: 'true'` to keep a project off the `/projects` grid and the
+homepage's featured section while leaving `/projects/<slug>` itself directly
+reachable — useful for WIP or unlisted projects you still want to link to
+directly.

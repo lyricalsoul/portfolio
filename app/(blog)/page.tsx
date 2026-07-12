@@ -1,5 +1,8 @@
+import Link from "next/link";
 import { BlogPosts } from "app/components/posts";
-import { NowPlaying } from "./components/playing-card";
+import { NowPlaying } from "../components/playing-card";
+import ProjectCard from "app/components/project-card";
+import { getProjects } from "./projects/utils";
 
 const getNowPlaying = async () => {
   const path = `?method=user.getrecenttracks&user=blueslimee&api_key=${process.env.FM_API_KEY}&format=json`;
@@ -22,6 +25,9 @@ export default async function Page() {
   const dob = new Date("2006-08-01");
   const today = new Date();
   const track = await getNowPlaying();
+  const featuredProjects = getProjects().filter(
+    (p) => p.metadata.featured === "true",
+  );
 
   let age = today.getFullYear() - dob.getFullYear();
   const monthDiff = today.getMonth() - dob.getMonth();
@@ -45,6 +51,32 @@ export default async function Page() {
       <div className="mb-4">
         <NowPlaying initialTrack={track} />
       </div>}
+      {featuredProjects.length > 0 && (
+        <div className="my-8">
+          <div className="flex items-baseline justify-between mb-4">
+            <h2 className="text-lg font-medium tracking-tight">
+              featured projects
+            </h2>
+            <Link
+              href="/projects"
+              className="text-sm text-neutral-600 dark:text-neutral-400 hover:text-neutral-800 dark:hover:text-neutral-200"
+            >
+              see all →
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {featuredProjects.map((project) => (
+              <ProjectCard
+                key={project.slug}
+                title={project.metadata.title}
+                summary={project.metadata.summary}
+                url={project.metadata.url}
+                image={project.metadata.image}
+              />
+            ))}
+          </div>
+        </div>
+      )}
       <div className="my-8">
         <BlogPosts />
       </div>

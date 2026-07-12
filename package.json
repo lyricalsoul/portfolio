@@ -6,6 +6,10 @@
     "start": "next start"
   },
   "dependencies": {
+    "@payloadcms/db-postgres": "^3.86.0",
+    "@payloadcms/next": "^3.86.0",
+    "@payloadcms/richtext-lexical": "^3.86.0",
+    "@plausible-analytics/tracker": "^0.4.5",
     "@tailwindcss/postcss": "4.3.1",
     "@types/node": "25.9.3",
     "@types/react": "19.2.17",
@@ -13,12 +17,16 @@
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
     "geist": "1.7.2",
+    "graphql": "^16.8.1",
     "next": "16.2.9",
     "next-mdx-remote": "^6.0.0",
+    "openid-client": "^6.1.7",
+    "payload": "^3.86.0",
     "postcss": "^8.5.15",
     "react": "19.2.7",
     "react-dom": "19.2.7",
     "sass": "^1.101.0",
+    "sharp": "^0.35.3",
     "sugar-high": "^1.2.1",
     "tailwindcss": "4.3.1",
     "typescript": "6.0.3"

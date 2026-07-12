@@ -115,6 +115,37 @@ html {
     @apply list-decimal pl-6;
 }
 
+.prose li {
+    @apply my-1;
+}
+
+.prose blockquote {
+    @apply border-l-2 border-neutral-300 dark:border-neutral-700 pl-4 my-4 italic text-neutral-600 dark:text-neutral-400;
+}
+
+.prose hr {
+    @apply my-8 border-neutral-200 dark:border-neutral-800;
+}
+
+.prose table {
+    @apply w-full my-4 text-sm border-collapse;
+    display: table;
+    max-width: 100%;
+    white-space: normal;
+}
+
+.prose th {
+    @apply text-left font-medium py-2 px-3 border-b border-neutral-300 dark:border-neutral-700 text-neutral-900 dark:text-neutral-100;
+}
+
+.prose td {
+    @apply py-2 px-3 border-b border-neutral-200 dark:border-neutral-800 text-neutral-800 dark:text-neutral-200;
+}
+
+.prose tr:last-child td {
+    @apply border-b-0;
+}
+
 .prose > :first-child {
     /* Override removing top margin, causing layout shift */
     margin-top: 1.25em !important;
