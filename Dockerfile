@@ -21,7 +21,10 @@ RUN groupadd --system --gid 1001 nodejs \
 COPY --from=builder /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
-# fs-read content that Next's build tracer can't see (loaded via fs.readFileSync, not import)
+
+COPY --from=builder --chown=nextjs:nodejs /app/node_modules/sharp ./node_modules/sharp
+COPY --from=builder --chown=nextjs:nodejs /app/node_modules/@img ./node_modules/@img
+
 COPY --from=builder --chown=nextjs:nodejs "/app/app/(blog)/blog/posts" "./app/(blog)/blog/posts"
 COPY --from=builder --chown=nextjs:nodejs "/app/app/(blog)/projects/posts" "./app/(blog)/projects/posts"
 
