@@ -17,11 +17,14 @@ export async function GET(req: Request) {
   jar.delete('oidc_nonce')
 
   if (!codeVerifier || !expectedState || !expectedNonce) {
-    return NextResponse.redirect(new URL('/admin/login', req.url))
+    return NextResponse.redirect(new URL('/admin/login', getAppUrl()))
   }
 
+  const callbackUrl = new URL('/api/oidc/callback', getAppUrl())
+  callbackUrl.search = new URL(req.url).search
+
   const oidcConfig = await getOIDCConfig()
-  const tokens = await client.authorizationCodeGrant(oidcConfig, new URL(req.url), {
+  const tokens = await client.authorizationCodeGrant(oidcConfig, callbackUrl, {
     pkceCodeVerifier: codeVerifier,
     expectedState,
     expectedNonce,
@@ -30,7 +33,7 @@ export async function GET(req: Request) {
 
   const claims = tokens.claims()
   if (!claims?.sub || !claims.email) {
-    return NextResponse.redirect(new URL('/admin/login', req.url))
+    return NextResponse.redirect(new URL('/admin/login', getAppUrl()))
   }
 
   const payload = await getPayload({ config })
