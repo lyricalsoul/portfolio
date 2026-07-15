@@ -48,7 +48,7 @@ html {
 }
 
 .prose a {
-    @apply underline transition-all decoration-neutral-400 dark:decoration-neutral-600 underline-offset-2 decoration-[0.1em];
+    @apply underline transition-all decoration-neutral-400 dark:decoration-neutral-600 underline-offset-2 decoration-[0.1em] break-words;
 }
 
 .prose .anchor:after {

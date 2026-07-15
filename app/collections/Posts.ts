@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { BlocksFeature, CodeBlock, lexicalEditor } from '@payloadcms/richtext-lexical'
 
 export const Posts: CollectionConfig = {
   slug: 'posts',
@@ -19,7 +20,16 @@ export const Posts: CollectionConfig = {
     { name: 'slug', type: 'text', required: true, unique: true },
     { name: 'summary', type: 'text' },
     { name: 'image', type: 'upload', relationTo: 'media' },
-    { name: 'content', type: 'richText' },
+    {
+      name: 'content',
+      type: 'richText',
+      editor: lexicalEditor({
+        features: ({ defaultFeatures }) => [
+          ...defaultFeatures,
+          BlocksFeature({ blocks: [CodeBlock()] }),
+        ],
+      }),
+    },
     { name: 'publishedAt', type: 'date', required: true, defaultValue: () => new Date().toISOString() },
     { name: 'hideFromHome', type: 'checkbox', defaultValue: false },
   ],

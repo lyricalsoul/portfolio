@@ -1,7 +1,19 @@
 import { notFound } from "next/navigation";
 import { RichText } from "@payloadcms/richtext-lexical/react";
+import { highlight } from "sugar-high";
 import { formatDate, getBlogPostBySlug } from "app/(blog)/blog/utils";
 import { baseUrl } from "app/sitemap";
+
+const jsxConverters = ({ defaultConverters }: { defaultConverters: Record<string, unknown> }) => ({
+  ...defaultConverters,
+  blocks: {
+    Code: ({ node }: any) => (
+      <pre>
+        <code dangerouslySetInnerHTML={{ __html: highlight(node.fields.code) }} />
+      </pre>
+    ),
+  },
+});
 
 
 export const dynamic = "force-dynamic";
@@ -86,7 +98,7 @@ export default async function Blog(data) {
         </p>
       </div>
       <article className="prose">
-        <RichText data={post.content as any} />
+        <RichText data={post.content as any} converters={jsxConverters as any} />
       </article>
     </section>
   );
