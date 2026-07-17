@@ -14,6 +14,10 @@ import { Projects } from './collections/Projects'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
+if (!process.env.R2_ENDPOINT) {
+  throw new Error('R2_ENDPOINT env var is not set — check it is passed to the running container')
+}
+
 export default buildConfig({
   serverURL: process.env.OIDC_APP_URL || undefined,
   admin: {
