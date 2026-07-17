@@ -3,6 +3,25 @@
     <channel>
       <title>Scrobblrr Changelog</title>
       <item>
+        <title>Scrobblrr 1.0-rc3</title>
+        <sparkle:version>2</sparkle:version>
+        <sparkle:shortVersionString>1.0-rc3</sparkle:shortVersionString>
+        <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+        <description><![CDATA[
+          <p>This is the third release candidate for Scrobblrr!</p>
+          <ul>
+            <li><strong>Cross-device presence:</strong> Scrobblrr can now show what you're listening to across your devices. Listen on iPhone, have it show on Discord.</li>
+            <li><strong>Collage generation fix:</strong> Fixed an issue where collage generation was not working. Oops.</li>
+            <li><strong>Misc enhancements:</strong> Various smaller fixes and improvements throughout the app.</li>
+          </ul>
+          <p>For iOS, join the TestFlight group: <a href="https://testflight.apple.com/join/tAWM91xV">https://testflight.apple.com/join/tAWM91xV</a></p>
+        ]]></description>
+        <enclosure
+          url="https://github.com/lyricalsoul/Scrobblrr/releases/download/1.0-rc3/Scrobblrr.zip"
+          sparkle:edSignature="Ns15iVP4kpRm+v44rrOS0iECB6v22qgrQFbaWaGjvLpNHfm814QiIcykDaTZ0wOu+dX2ki8D5AaDO1be1kmZAg==" length="5807180"
+          type="application/octet-stream" />
+      </item>
+      <item>
         <title>Scrobblrr 1.0-rc2</title>
         <sparkle:version>1</sparkle:version>
         <sparkle:shortVersionString>1.0-rc2</sparkle:shortVersionString>
