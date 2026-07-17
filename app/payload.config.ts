@@ -14,7 +14,7 @@ import { Projects } from './collections/Projects'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
-if (!process.env.R2_ENDPOINT) {
+if (!process.env.R2_ENDPOINT && process.env.NEXT_PHASE !== 'phase-production-build') {
   throw new Error('R2_ENDPOINT env var is not set — check it is passed to the running container')
 }
 
