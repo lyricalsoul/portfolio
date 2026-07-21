@@ -5,7 +5,7 @@ export function Plausible() {
     <Script
       defer
       src="https://analytics.lyricalsoul.io/script.js"
-      data-website-id="e45bc875-3290-4f15-9e47-cd08959324cd"
+      data-website-id="a0dee1d4-bbc6-4fb9-8ca5-d5164da516fd"
     />
   );
 }
