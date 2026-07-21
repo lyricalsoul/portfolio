@@ -1,16 +1,11 @@
-"use client";
-
-import { useEffect } from "react";
+import Script from "next/script";
 
 export function Plausible() {
-  useEffect(() => {
-    import("@plausible-analytics/tracker").then(({ init }) => {
-      init({
-        domain: "lyricalsoul.io",
-        endpoint: "https://plausible.lyricalsoul.io/api/event",
-      });
-    });
-  }, []);
-
-  return null;
+  return (
+    <Script
+      defer
+      src="https://analytics.lyricalsoul.io/script.js"
+      data-website-id="e45bc875-3290-4f15-9e47-cd08959324cd"
+    />
+  );
 }
