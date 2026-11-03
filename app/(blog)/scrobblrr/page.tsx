@@ -54,6 +54,13 @@ export default function Scrobblrr() {
         >
           source
         </a>
+        {" · "}
+        <a
+          href="/scrobblrr/privacy"
+          className="underline decoration-neutral-400 dark:decoration-neutral-600 underline-offset-2"
+        >
+          privacy
+        </a>
       </p>
     </section>
   );

@@ -1,6 +1,6 @@
 import {
   Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType,
-  BorderStyle, Numbering, LevelFormat, convertInchesToTwip,
+  BorderStyle, Numbering, LevelFormat, convertInchesToTwip, ExternalHyperlink,
   PositionalTab, PositionalTabAlignment, PositionalTabLeader, PositionalTabRelativeTo,
 } from "docx"
 import { writeFileSync } from "fs"
@@ -10,6 +10,9 @@ const HEADER_SIZE = 18; // 9pt
 const SECTION_SIZE = 20; // 10pt
 const BODY_SIZE = 19; // 9.5pt
 const FONT = "Calibri";
+
+const PAGE_WIDTH = 12240, MARGIN_LEFT = 620, MARGIN_RIGHT = 620;
+const PAGE_CONTENT_WIDTH = PAGE_WIDTH - MARGIN_LEFT - MARGIN_RIGHT; // twips
 
 const sectionHeading = (text) =>
   new Paragraph({
@@ -23,7 +26,7 @@ const sectionHeading = (text) =>
 const jobHeader = (title, dates, place: string | undefined = undefined) =>
   new Paragraph({
     spacing: { before: 80, after: 10 },
-    tabStops: [{ type: "right", position: convertInchesToTwip(7.0) }],
+    tabStops: [{ type: "right", position: PAGE_CONTENT_WIDTH }],
     children: [
       new TextRun({ text: title, bold: true, size: BODY_SIZE, font: FONT }),
       new TextRun({ text: `\t${dates}`, size: BODY_SIZE, font: FONT }),
@@ -77,8 +80,8 @@ const doc = new Document({
     {
       properties: {
         page: {
-          size: { width: 12240, height: 15840 },
-          margin: { top: 400, bottom: 400, left: 620, right: 620 },
+          size: { width: PAGE_WIDTH, height: 15840 },
+          margin: { top: 400, bottom: 400, left: MARGIN_LEFT, right: MARGIN_RIGHT },
         },
       },
       children: [
@@ -92,11 +95,20 @@ const doc = new Document({
           alignment: AlignmentType.CENTER,
           spacing: { after: 160 },
           children: [
-            new TextRun({
-              text: "martinsrenanr@icloud.com  ·  Brunswick, ME ·  github.com/lyricalsoul  ·  lyricalsoul.io  ·  https://www.linkedin.com/in/martinsrrenan/",
-              size: HEADER_SIZE,
-              font: FONT,
-              color: "333333",
+            new TextRun({ text: "martinsrenanr@icloud.com  ·  Brunswick, ME ·  ", size: HEADER_SIZE, font: FONT, color: "333333" }),
+            new ExternalHyperlink({
+              link: "https://github.com/lyricalsoul",
+              children: [new TextRun({ text: "github.com/lyricalsoul", size: HEADER_SIZE, font: FONT, style: "Hyperlink" })],
+            }),
+            new TextRun({ text: "  ·  ", size: HEADER_SIZE, font: FONT, color: "333333" }),
+            new ExternalHyperlink({
+              link: "https://lyricalsoul.io",
+              children: [new TextRun({ text: "lyricalsoul.io", size: HEADER_SIZE, font: FONT, style: "Hyperlink" })],
+            }),
+            new TextRun({ text: "  ·  ", size: HEADER_SIZE, font: FONT, color: "333333" }),
+            new ExternalHyperlink({
+              link: "https://www.linkedin.com/in/martinsrrenan/",
+              children: [new TextRun({ text: "linkedin.com/in/martinsrrenan", size: HEADER_SIZE, font: FONT, style: "Hyperlink" })],
             }),
           ],
         }),
@@ -107,15 +119,16 @@ const doc = new Document({
         subLine("Brunswick, ME"),
         bullet("Learning Assistant for CSCI 2101 - Data Structures I"),
         bullet("Member, Bowdoin Emergency Med. Club; attended Maine College EMT conference at Colby College; AHA Heartsaver CPR/AED certified"),
-        bullet("Built Omnisong, an AI that generates Omnichord music for coursework using a GPT-based transformer trained on harmonic data (PyTorch)"),
+        bullet("Secretary, Brazilian Student Association; attended BRASA Summit Americas 2026 @ UPenn"),
+        bullet("Built Omnisong, an AI model that generates Omnichord music using a GPT-based transformer trained on harmonic data (PyTorch)"),
 
         // EXPERIENCE
         sectionHeading("Experience"),
 
         jobHeader("Tech Lead, Digital Corps - Bowdoin IT", "Jan 2026 – Present"),
         subLine("Brunswick, ME"),
-        bullet("Lead a team of student technicians providing IT support across campus for staff, faculty, and students; Apple Certified Support Technician (ACST)."),
-        bullet("Manage the macOS/iPadOS devices via Jamf Pro and identity/access via Okta; oversee student worker onboarding, repair workflows, and tech inventory management."),
+        bullet("Lead & trained a team of technicians providing IT support across campus for staff, faculty, and students; Apple Certified Support Technician (ACST)."),
+        bullet("Managed macOS/iPadOS devices via Jamf Pro, Windows fleet via Intune, and identity/access through Okta; oversee student worker onboarding, repair workflows, and tech inventory management."),
         bullet("Developed Concierge, a SwiftUI app integrating the TeamDynamix's API to automatically start repairs, receive repaired devices, and more."),
 
         jobHeader("Junior Software Engineer, Tarken", "Jan – Aug 2025"),
@@ -142,7 +155,7 @@ const doc = new Document({
 
         jobHeader("Scrobblrr \u2014 Swift, SwiftUI, MusicKit, Vapor", "Jul 2026 \u2013 Present"),
         bullet("A Last.fm scrobbler for Apple Music. Compatible with iOS and macOS and published to the App Store. Supports cross-device Now Playing presence (iPhone \u2194 Mac) with unified Discord Rich Presence broadcast"),
-        bullet("Deterministic Apple Music catalog-based tag correction on iOS; Foundation Models-powered correction on macOS (where MusicKit's catalog API isn't available)"),
+        bullet("Deterministic Apple Music catalog-based tag correction on iOS; Foundation Models/AI-powered correction on macOS (where MusicKit's catalog API isn't available)"),
 
         ...(palantir ?
             [
@@ -156,16 +169,14 @@ const doc = new Document({
         ]),
 
         // SKILLS
-        sectionHeading("Technical Skills"),
-        bulletRich([b("Languages: "), t("TypeScript, Swift, Python, Go, Rust, Kotlin, Elixir")]),
+        sectionHeading("Skills"),
+        bulletRich([b("Programming Languages: "), t("TypeScript, Swift, Python, Go, Rust, Kotlin, Elixir")]),
+        bulletRich([b("Languages: "), t("Portuguese (native), English (C2, TOEFL 115/120), Spanish (B2, conversational), French (B1)")]),
         bulletRich([b("Backend & Infra: "), t("Node.js, Bun, Vapor, tRPC, REST/WebSockets, BullMQ, Docker & Docker Swarm, PostgreSQL, Redis, MongoDB")]),
         bulletRich([b("Apple Platforms: "), t("SwiftUI, MusicKit, Xcode, Foundation Models")]),
-        bulletRich([b("AI / ML: "), t("PyTorch, MLX, LM Studio, LLM API integration, prompt engineering, Slurm")]),
-        bulletRich([b("Other: "), t("AWS (EC2, S3, CloudWatch, Route 53), Linux (RHEL, Debian, Arch), Icecast/Liquidsoap, Git, CI/CD, n8n")]),
-
-        // LANGUAGES
-        sectionHeading("Languages"),
-        bulletRich([t("Portuguese (native), English (C2, TOEFL 115/120), Spanish (B2, conversational), French (B1)")]),
+        bulletRich([b("AI / ML: "), t("PyTorch, MLX, LM Studio, LLM API integration, prompt engineering, Slurm, Claude")]),
+        bulletRich([b("Other Technologies: "), t("AWS (EC2, S3, CloudWatch, Route 53), Linux (RHEL, Debian, Arch), Icecast/Liquidsoap, Git, CI/CD, n8n")]),
+        bulletRich([b("Interests: "), t("Distributed Systems, Computer Architecture, Harp, Intelligent Dance Music, Hiking, Travel")])
       ],
     },
   ],
