@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "scrobblrr privacy policy",
-  description: "what the scrobblrr app does and doesn't do with your data",
+  title: "Scrobblrr Privacy Policy",
+  description: "How the Scrobblrr app collects, uses and shares your data",
 };
 
 const h2 = "mt-8 mb-3 text-lg font-semibold tracking-tighter";
@@ -13,131 +13,142 @@ export default function ScrobblrrPrivacy() {
   return (
     <section>
       <h1 className="mb-2 text-2xl font-semibold tracking-tighter">
-        scrobblrr privacy policy
+        Scrobblrr Privacy Policy
       </h1>
       <p className="mb-6 text-neutral-600 dark:text-neutral-400">
-        last updated november 2, 2026
+        Last updated: November 2, 2026
       </p>
 
       <p className="mb-4">
-        scrobblr (“scrobblrr”, “the app”) is a last.fm scrobbler for iOS and
-        macOS, made by renan martins. this page explains what data the app
-        handles. the short version: there are no accounts on my side, no ads,
-        no tracking, and i don't sell or share your data.
+        Scrobblrr (“Scrobblrr”, “the app”) is a Last.fm scrobbler for iOS and
+        macOS, developed by Renan Martins (“the developer”). This policy
+        describes the data the app handles. In summary: the developer
+        maintains no user accounts, the app contains no advertising or
+        tracking, and your data is neither sold nor shared with third parties.
       </p>
 
-      <h2 className={h2}>what the app reads</h2>
+      <h2 className={h2}>Information the app accesses</h2>
       <ul className="list-disc pl-6 mb-4 space-y-1">
         <li>
-          <b>what you're playing.</b> the app reads the currently playing
-          track (title, artist, album, duration) from apple music, using the
-          media permission you grant it. on macOS it can also read what other
-          apps are playing.
+          <b>Playback information.</b> The app reads the currently playing
+          track (title, artist, album and duration) from Apple Music, using the
+          media permission you grant. On macOS, the app may also read the
+          playback information of other applications.
         </li>
         <li>
-          <b>your last.fm account.</b> you sign in on last.fm's own website.
-          the app never sees your password. it receives a session key and your
-          username, which are stored in your device's keychain.
+          <b>Your Last.fm account.</b> You authenticate on Last.fm's own
+          website; the app never receives your password. It receives a session
+          key and your username, which are stored in your device's keychain.
         </li>
       </ul>
 
-      <h2 className={h2}>where your data goes</h2>
+      <h2 className={h2}>How your information is used and shared</h2>
       <ul className="list-disc pl-6 mb-4 space-y-1">
         <li>
-          <b>last.fm.</b> the tracks you play are sent to last.fm as
-          scrobbles and now-playing updates, using your session key. last.fm's{" "}
+          <b>Last.fm.</b> Tracks you play are submitted to Last.fm as
+          scrobbles and now-playing updates, using your session key.
+          Last.fm's{" "}
           <a href="https://www.last.fm/legal/privacy" className={link}>
             privacy policy
           </a>{" "}
-          applies to that data.
+          governs that data.
         </li>
         <li>
-          <b>musicorum services.</b> the app uses servers i run (
-          <code>epistolares</code> and <code>ditto</code>) to show artist,
-          album and track pages and to generate collages. these requests
-          include your last.fm username and the track, artist or album being
-          looked up. the app also sends your last.fm session key to
-          epistolares once, to create a key for the cross-device presence
-          feature. i don't use this data for anything else, and the servers
-          don't build profiles of you. responses may be cached for up to 30
-          days, with no username or other identifier attached.
+          <b>Musicorum services.</b> The app uses servers operated by the
+          developer (<code>epistolares</code> and <code>ditto</code>) to
+          display artist, album and track pages and to generate collages.
+          Requests to these servers include your Last.fm username and the
+          track, artist or album being queried. The app also sends your
+          Last.fm session key to epistolares once, in order to create a key for
+          the cross-device presence feature. This data is not used for any
+          other purpose, and the servers do not build profiles of users.
+          Responses may be cached for up to 30 days, without a username or
+          other identifier attached.
         </li>
         <li>
-          <b>cross-device presence.</b> when enabled, the track you're
-          playing is sent to the same servers so your other devices can show
-          it. it is only kept while it's current.
+          <b>Cross-device presence.</b> When enabled, the track you are
+          playing is sent to the same servers so that your other devices can
+          display it. It is retained only while it remains current.
         </li>
         <li>
-          <b>discord (macOS only).</b> if discord is running, the track you
-          are playing is shown on your discord profile through discord's
-          local rich presence connection. nothing is sent to discord unless
-          you have it open and enabled.
+          <b>Discord (macOS only).</b> If Discord is running, the track you are
+          playing is displayed on your Discord profile through Discord's local
+          rich presence connection. Nothing is sent to Discord unless the
+          application is open and the feature is enabled.
         </li>
         <li>
-          <b>icloud.</b> your correction rules and cached artist data sync
-          between your devices through your own private icloud database. i
-          can't see it.
+          <b>iCloud.</b> Your correction rules and cached artist data are
+          synchronized between your devices through your own private iCloud
+          database, which the developer cannot access.
         </li>
         <li>
-          <b>apple intelligence (macOS).</b> automatic tag fixing runs
-          entirely on your device with apple's on-device model.
+          <b>Apple Intelligence (macOS).</b> Automatic tag correction is
+          performed entirely on your device using Apple's on-device model.
         </li>
       </ul>
 
-      <h2 className={h2}>crash and diagnostic reports</h2>
+      <h2 className={h2}>Crash and diagnostic reports</h2>
       <p className="mb-4">
-        the app uses{" "}
+        The app uses{" "}
         <a href="https://sentry.io/privacy/" className={link}>
-          sentry
+          Sentry
         </a>{" "}
-        to receive crash reports and error logs. these contain technical
-        information such as your device model, OS version, app version and what
-        the app was doing when something went wrong. failed network request
-        reports can include the request address, which may contain your last.fm
-        username. they do not include your listening history, and they are
-        only used to fix bugs.
+        to receive crash reports and error logs. These contain technical
+        information such as your device model, operating system version, app
+        version and the app's activity at the time of the error. Reports of
+        failed network requests may include the request address, which may
+        contain your Last.fm username. Reports do not include your listening
+        history and are used solely to diagnose and fix defects.
       </p>
 
-      <h2 className={h2}>what stays on your device</h2>
+      <h2 className={h2}>Data stored on your device</h2>
       <p className="mb-4">
-        your settings and the queue of scrobbles waiting to be sent are stored
-        only on your device. signing out removes your session from the
+        Your settings and the queue of scrobbles awaiting submission are stored
+        only on your device. Signing out removes your session from the
         keychain.
       </p>
 
-      <h2 className={h2}>what i don't do</h2>
+      <h2 className={h2}>What the app does not do</h2>
       <ul className="list-disc pl-6 mb-4 space-y-1">
-        <li>no advertising, no analytics SDKs, no tracking across apps</li>
-        <li>no selling or sharing your data with third parties</li>
-        <li>no collection of your name, email, contacts or location</li>
+        <li>
+          It contains no advertising or analytics SDKs and does not track you
+          across apps.
+        </li>
+        <li>It does not sell or share your data with third parties.</li>
+        <li>
+          It does not collect your name, email address, contacts or location.
+        </li>
       </ul>
 
-      <h2 className={h2}>your choices</h2>
+      <h2 className={h2}>Your choices</h2>
       <p className="mb-4">
-        you can revoke the app's access at any time in last.fm's connected
-        applications settings, and revoke the media permission in system
-        settings. anything the musicorum servers cache has no identifier
-        attached, but you can email me with any request. icloud data can be deleted from your icloud storage
-        settings. children under 13 shouldn't use the app, since last.fm
-        itself requires users to be at least 13.
+        You may revoke the app's access at any time through Last.fm's
+        connected applications settings, and revoke the media permission in
+        your system settings. Data cached by the Musicorum servers has no
+        identifier attached; nevertheless, you may contact the developer with
+        any request regarding your data. iCloud data can be deleted through
+        your iCloud storage settings. The app is not intended for children
+        under 13, as Last.fm requires its users to be at least 13 years of
+        age.
       </p>
 
-      <h2 className={h2}>changes</h2>
+      <h2 className={h2}>Changes to this policy</h2>
       <p className="mb-4">
-        if this policy changes, i'll update the date above. the app is open
-        source, so you can also check what it does in{" "}
+        If this policy changes, the date above will be updated. The app is open
+        source, and its behavior can be verified in{" "}
         <a href="https://github.com/lyricalsoul/Scrobblrr" className={link}>
-          the code
+          the source code
         </a>
         .
       </p>
 
-      <h2 className={h2}>contact</h2>
+      <h2 className={h2}>Contact</h2>
       <p className="mb-4">
-        questions or requests:{" "}
+        For questions or requests, please contact{" "}
         <a href="mailto:hello@lyricalsoul.io" className={link}>
           hello@lyricalsoul.io
         </a>
+        .
       </p>
     </section>
   );
