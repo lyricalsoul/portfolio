@@ -3,6 +3,25 @@
     <channel>
       <title>Scrobblrr Changelog</title>
       <item>
+        <title>Scrobblrr 1.1</title>
+        <sparkle:version>3</sparkle:version>
+        <sparkle:shortVersionString>1.1</sparkle:shortVersionString>
+        <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+        <description><![CDATA[
+          <p>Scrobblrr 1.1 is here!</p>
+          <ul>
+            <li><strong>Faster and lighter:</strong> Performance optimizations across the app, and a more efficient animated backdrop.</li>
+            <li><strong>Better layout on iPhone Duo:</strong> The interface now adapts properly to the foldable's screen.</li>
+            <li><strong>Number formatting:</strong> Scrobble counts now show with proper digit grouping for your locale.</li>
+          </ul>
+          <p>For iOS, join the TestFlight group: <a href="https://testflight.apple.com/join/tAWM91xV">https://testflight.apple.com/join/tAWM91xV</a></p>
+        ]]></description>
+        <enclosure
+          url="https://github.com/lyricalsoul/Scrobblrr/releases/download/1.1/Scrobblrr.zip"
+          sparkle:edSignature="9MrZwRLXCFAgr6k74uF2PhFpd0xIPbhxCXpD+Q46dNnH+iLrVzNE2U1UY/NOaWF/1nMOAx2vTPZh68e/zb47Cg==" length="7509606"
+          type="application/octet-stream" />
+      </item>
+      <item>
         <title>Scrobblrr 1.0-rc3</title>
         <sparkle:version>2</sparkle:version>
         <sparkle:shortVersionString>1.0-rc3</sparkle:shortVersionString>
