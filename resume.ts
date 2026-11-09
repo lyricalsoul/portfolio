@@ -3,6 +3,7 @@ import {
   BorderStyle, Numbering, LevelFormat, convertInchesToTwip, ExternalHyperlink,
   PositionalTab, PositionalTabAlignment, PositionalTabLeader, PositionalTabRelativeTo,
 } from "docx"
+
 import { writeFileSync } from "fs"
 
 const NAME_SIZE = 32; // 16pt
