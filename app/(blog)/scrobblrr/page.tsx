@@ -42,10 +42,10 @@ export default function Scrobblrr() {
         </a>
         {" · "}
         <a
-          href="https://testflight.apple.com/join/tAWM91xV"
+          href="https://apps.apple.com/app/scrobblrr/id6781907875"
           className="underline decoration-neutral-400 dark:decoration-neutral-600 underline-offset-2"
         >
-          join the iOS testflight
+          download for iOS on the App Store
         </a>
         {" · "}
         <a
