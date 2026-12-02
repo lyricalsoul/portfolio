@@ -3,6 +3,26 @@
     <channel>
       <title>Scrobblrr Changelog</title>
       <item>
+        <title>Scrobblrr 1.2</title>
+        <sparkle:version>4</sparkle:version>
+        <sparkle:shortVersionString>1.2</sparkle:shortVersionString>
+        <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+        <description><![CDATA[
+          <p>Scrobblrr 1.2 is here with improvements to reliability.</p>
+          <ul>
+            <li><strong>Replays count:</strong> Going back to the start of a track after it was scrobbled now scrobbles it again, even if you rewound while paused.</li>
+            <li><strong>No more double scrobbles:</strong> If the music player briefly drops out mid-song, the same play is no longer scrobbled twice.</li>
+            <li><strong>Faster launch:</strong> Scrobblrr no longer rewrites your Last.fm credentials to the keychain every time it starts.</li>
+            <li><strong>Various fixes:</strong> Fixed the spelling of the app name in a few places, plus smaller stability improvements.</li>
+          </ul>
+          <p>On iPhone, get Scrobblrr on the App Store: <a href="https://apps.apple.com/app/scrobblrr/id6781907875">https://apps.apple.com/app/scrobblrr/id6781907875</a></p>
+        ]]></description>
+        <enclosure
+          url="https://github.com/lyricalsoul/Scrobblrr/releases/download/1.2/Scrobblrr.zip"
+          sparkle:edSignature="o/b+UyjAj4RAKY8n6HxacKex9ygmGZwNgI1ct3TPzTBkymfJOYxA078z+e65IV0u1eAAgz5z1I1m5ztMzI5zCA==" length="7603964"
+          type="application/octet-stream" />
+      </item>
+      <item>
         <title>Scrobblrr 1.1</title>
         <sparkle:version>3</sparkle:version>
         <sparkle:shortVersionString>1.1</sparkle:shortVersionString>
