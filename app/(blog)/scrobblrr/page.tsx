@@ -31,7 +31,8 @@ export default function Scrobblrr() {
         <li>updates itself on macOS</li>
         <li>automatically fixes tags on both iOS and macOS</li>
         <li>background scrobbling on iOS 🙏</li>
-        <li>100% open source</li>
+        <li>cross-device sync (play on iOS, see it on macOS)</li>
+        <li>101% open source</li>
       </ul>
       <p className="mb-4">
         <a
