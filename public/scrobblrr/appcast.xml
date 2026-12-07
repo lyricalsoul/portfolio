@@ -3,6 +3,39 @@
     <channel>
       <title>Scrobblrr Changelog</title>
       <item>
+        <title>Scrobblrr 1.2.2</title>
+        <sparkle:version>6</sparkle:version>
+        <sparkle:shortVersionString>1.2.2</sparkle:shortVersionString>
+        <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+        <description><![CDATA[
+          <p>What's new in Scrobblrr 1.2.2:</p>
+          <ul>
+            <li><strong>Your Music:</strong> Now playing and your recent history live together on one page, with a fresh look.</li>
+            <li><strong>Love tracks:</strong> Love or unlove anything you're playing or have played, right from the app or the menu bar.</li>
+            <li><strong>Listening widget:</strong> See what you're scrobbling and what you played recently on your desktop, and love tracks from the widget.</li>
+            <li><strong>Rule assistant:</strong> Describe a correction in plain words and Scrobblrr writes the rule for you. The correction editor has been redesigned too.</li>
+            <li>Paused tracks now show as paused instead of disappearing.</li>
+          </ul>
+          <p>Improvements and fixes</p>
+          <ul>
+            <li>Scrobbles and loves made while offline are never lost. They wait as long as needed and send as soon as you're back online, and a banner shows when some are waiting.</li>
+            <li>Discord shows the right progress when you pause, resume or skip ahead, shows tracks without artwork, and recovers when Discord drops a cover.</li>
+            <li>Turning Discord or "Show what's playing on other devices" on or off takes effect immediately.</li>
+            <li>Play counts update right after a scrobble.</li>
+            <li>When another app takes over what's playing, Scrobblrr no longer keeps the last Music track stuck as playing.</li>
+            <li>Plays resumed after a pause are dated from when you started listening again.</li>
+            <li>Album artist credits are sent correctly for collaborations.</li>
+            <li>Faster track changes, smaller artwork downloads, and lighter skipping.</li>
+            <li>Context menus on history items are back.</li>
+          </ul>
+          <p>On iPhone, get Scrobblrr on the App Store: <a href="https://apps.apple.com/app/scrobblrr/id6781907875">https://apps.apple.com/app/scrobblrr/id6781907875</a></p>
+        ]]></description>
+        <enclosure
+          url="https://github.com/lyricalsoul/Scrobblrr/releases/download/1.2.2/Scrobblrr.zip"
+          sparkle:edSignature="palkQQa2AtlrpBGoxkqWv4PSruE84qpp6SOMVVsEbjoeh7v74qmfAp/KijAHmgVmRyX1xzQ/K9W9AjSRPKdXBw==" length="8615277"
+          type="application/octet-stream" />
+      </item>
+      <item>
         <title>Scrobblrr 1.2</title>
         <sparkle:version>4</sparkle:version>
         <sparkle:shortVersionString>1.2</sparkle:shortVersionString>
