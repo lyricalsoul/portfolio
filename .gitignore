@@ -41,3 +41,7 @@ next-env.d.ts
 
 # sveltekit
 /.svelte-kit/
+
+# resume generators, kept on this computer only
+/resume.ts
+/resume-pt.ts

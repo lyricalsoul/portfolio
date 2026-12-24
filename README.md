@@ -1,36 +1,47 @@
 # lyricalsoul.io
 
-SvelteKit site. Posts and projects are Markdown files in `content/`, published from Obsidian with
-[Enveloppe](https://github.com/Enveloppe/obsidian-enveloppe) (settings: `docs/obsidian/enveloppe-settings.json`).
+My website, built with SvelteKit. I write posts and project pages in Obsidian, and
+[Enveloppe](https://github.com/Enveloppe/obsidian-enveloppe) pushes them to `content/` as Markdown. Its settings are in
+`docs/obsidian/enveloppe-settings.json`.
 
 ```sh
 bun install
-bun run dev      # http://localhost:5793, reads FM_API_KEY from .env
-bun run test     # also validates everything in content/
+bun run dev      # http://localhost:5793
+bun run test     # checks the notes in content/ too
 bun run check
 bun run build && bun run start
 ```
 
+The album cover needs a last.fm API key, set as `FM_API_KEY` in `.env`.
+
+Pushing to `main` builds a Docker image and redeploys the site on Dokploy.
+
 ## Notes
 
-A file's path is its URL: `content/projects/scrobblrr/privacy.md` is `/projects/scrobblrr/privacy`.
+URLs follow the folders: `content/projects/scrobblrr/privacy.md` becomes `/projects/scrobblrr/privacy`.
 
 | Property | |
 | --- | --- |
-| `share` | must be on for Enveloppe to publish the note; `Website/drafts` is never published |
+| `share` | Enveloppe only publishes notes with this on |
 | `title` | required |
 | `date` | `YYYY-MM-DD`, required for posts |
-| `summary`, `image` | optional; `image` is `[[file.png]]` |
-| `hidden` | published, but not listed anywhere |
-| `redirects` | old paths that should lead here, e.g. `/scrobblrr` |
-| `links` | the links under the title, one per line: `[mac app](https://…)` |
-| `url`, `github`, `featured`, `order` | projects only; a project without text links straight to `url`, and `github` becomes the "source" link |
+| `summary` | optional |
+| `image` | optional, written as `[[file.png]]` |
+| `hidden` | publishes the note but leaves it out of the lists |
+| `redirects` | old paths that lead here, like `/scrobblrr` |
+| `links` | links under the title, one per line: `[mac app](https://…)` |
 
-Missing images, dead links between notes, bad dates and clashing redirects fail the build.
-`static/scrobblrr/appcast.xml` is Scrobblrr's update feed: its address must not change.
+Projects also take `url`, `github`, `featured` and `order`. If the note has no text, the project links straight to `url`.
+`github` adds a "source" link.
 
-Project icons live in `icons/`: `<project>.icon` is the Icon Composer source and `<project>.png` is what the site shows,
-matched by the note's file name. `<project>-64.png` is the same icon at 64 px, drawn as dots on the project's page. To render one again:
+The build fails on missing images, dead links between notes, bad dates and clashing redirects.
+
+Don't move `static/scrobblrr/appcast.xml`. Installed copies of Scrobblrr check that address for updates.
+
+## Icons
+
+Each project has three files in `icons/`, named after its note: the Icon Composer source (`girae.icon`), the icon for the
+lists (`girae.png`), and a 64px copy that the project page draws as dots (`girae-64.png`). To export them again:
 
 ```sh
 "/Applications/Xcode.app/Contents/Applications/Icon Composer.app/Contents/Executables/ictool" icons/girae.icon \
@@ -40,7 +51,5 @@ sips -z 64 64 icons/girae.png --out icons/girae-64.png
 
 ## Design
 
-The five staff lines are drawn in `src/lib/staff.ts`. They tangle around the album (home) or the project's icon, then become
-the rules between projects or run down the margin into the footer. Home shows the 2 newest posts and up to 4 `featured` projects.
-Colors and text styles are in `src/app.css`; light or black follows the visitor's device. The design page is `src/routes/design`,
-with its pictures in `static/design`.
+`src/lib/staff.ts` draws the five staff lines. Colors and text styles are in `src/app.css`, and the site follows the
+visitor's light or dark setting. Home shows the 2 newest posts and up to 4 projects marked `featured`.
