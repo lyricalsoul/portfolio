@@ -1,8 +1,8 @@
 ---
 share: true
-title: "Scrobblrr"
-summary: "a lightweight last.fm scrobbler for macOS and iOS, with discord rich presence and collage generation"
-github: "https://github.com/lyricalsoul/Scrobblrr"
+title: Scrobblrr
+summary: a lightweight last.fm scrobbler for macOS and iOS, with discord rich presence and collage generation
+github: https://github.com/lyricalsoul/Scrobblrr
 links:
   - "[mac app](https://github.com/lyricalsoul/Scrobblrr/releases/)"
   - "[ios app](https://apps.apple.com/app/scrobblrr/id6781907875)"
@@ -12,7 +12,8 @@ links:
 image: "[[scrobblrr-interface.png]]"
 featured: true
 order: 2
-redirects: ["/scrobblrr"]
+redirects:
+  - /scrobblrr
 ---
 
 ![scrobblrr screenshot](../attachments/haha.png)
