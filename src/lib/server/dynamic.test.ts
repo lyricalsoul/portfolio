@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 import type { Page } from './content'
 import { rss, sitemap } from './feeds'
-import { fetchTrack } from './lastfm'
+import { bridgeGaps, fetchTrack } from './lastfm'
 
 const reply = (body: unknown) => async () => Response.json(body)
 
@@ -19,6 +19,18 @@ test('covers use the 64px size, and the last.fm placeholder counts as no cover',
   const cover = async (hash: string) => (await fetchTrack(reply({ recenttracks: { track: [{ name: 'a', image: ['34s', '64s', '174s'].map((s) => ({ '#text': `https://img/${s}/${hash}.png` })) }] } })))?.cover
   expect(await cover('abc')).toBe('https://img/64s/abc.png')
   expect(await cover('2a96cbd8b46e442fc41c2b86b821562f')).toBe('')
+})
+test('the gap between two songs keeps showing the first one, until it has clearly stopped', () => {
+  const song = (title: string, nowPlaying: boolean) => ({ title, artist: '', album: '', cover: '', nowPlaying })
+  const [a, older, b] = [song('a', true), song('older', false), song('b', true)]
+  const show = bridgeGaps()
+  expect(show(older, 0)).toBe(older)
+  expect(show(a, 10_000)).toBe(a)
+  expect(show(older, 20_000)).toBe(a)
+  expect(show(null, 30_000)).toBe(a)
+  expect(show(b, 40_000)).toBe(b)
+  expect(show(older, 99_000)).toBe(b)
+  expect(show(older, 101_000)).toBe(older)
 })
 test('feeds escape text; the sitemap skips unlisted pages', () => {
   const page = (p: Partial<Page>) => ({ hasBody: true, hidden: false, date: '2026-07-15', ...p }) as Page
