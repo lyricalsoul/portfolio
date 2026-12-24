@@ -8,10 +8,11 @@
 
   $effect(() => {
     const timer = setInterval(async () => {
+      if (document.hidden) return
       try {
         latest = (await (await fetch('/api/playing')).json()) ?? latest
       } catch {} // offline: keep showing the last track
-    }, 30_000)
+    }, 10_000)
     return () => clearInterval(timer)
   })
 </script>
