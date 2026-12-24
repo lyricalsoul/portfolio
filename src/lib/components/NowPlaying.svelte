@@ -6,13 +6,15 @@
   let latest = $state<Track>()
   const track = $derived(latest ?? initial)
 
+  async function refresh() {
+    if (document.hidden) return
+    try {
+      latest = (await (await fetch('/api/playing')).json()) ?? latest
+    } catch {} // offline: keep showing the last track
+  }
   $effect(() => {
-    const timer = setInterval(async () => {
-      if (document.hidden) return
-      try {
-        latest = (await (await fetch('/api/playing')).json()) ?? latest
-      } catch {} // offline: keep showing the last track
-    }, 10_000)
+    // ask often while there is nothing to show, then settle down
+    const timer = setInterval(refresh, track ? 10_000 : 2_000)
     return () => clearInterval(timer)
   })
 </script>
