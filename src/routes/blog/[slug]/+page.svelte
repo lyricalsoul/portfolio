@@ -21,5 +21,5 @@
 <svelte:head>{@html `<script type="application/ld+json">${jsonLd}</` + 'script>'}</svelte:head>
 
 <Sheet title={post.title} sub={formatDate(post.date!)}>
-  <article class="prose">{@html post.html}</article>
+  <article class="prose post">{@html post.html}</article>
 </Sheet>

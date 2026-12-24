@@ -50,6 +50,10 @@ a:focus-visible, pre:focus-visible { outline: 2px solid; outline-offset: 4px; }
 .prose > figure { grid-column: 1 / -1; margin: 14px 0; }
 .prose > :is(h1, h2) { grid-column: 1; font: 900 27px/1.25 Doto, ui-monospace, monospace; letter-spacing: -0.04em; text-transform: lowercase; overflow-wrap: anywhere; }
 .prose > :is(h1, h2), .prose > :is(h1, h2) + :not(figure, h1, h2) { margin-top: 34px; }
+/* posts read as one column under the title; projects keep their headings beside the text */
+.prose.post { grid-template-columns: minmax(0, 640px) minmax(0, 1fr); }
+.prose.post > :not(figure) { grid-column: 1; }
+.prose.post > :is(h1, h2) + :not(figure, h1, h2) { margin-top: 0; }
 .prose > :is(h3, h4, h5, h6) { margin-top: 14px; font-size: 20px; line-height: 1.35; }
 .prose :is(h1, h2, h3, h4, h5, h6) { position: relative; scroll-margin-top: 24px; }
 .prose .anchor { position: absolute; right: 100%; padding-right: 6px; opacity: 0; }

@@ -5,10 +5,10 @@
   import { phoneRail, phoneTurn, ribbon } from '../../lib/staff'
 
   let { data } = $props()
-  const jumps: [string, string, number][] = [['logo', '#logo', 45], ['profiles', '#profiles', 19], ['arcade', '#arcade', 32], ['app', '#app', 58], ['this site', '#site', 45]]
+  const jumps: [string, string, number][] = [['logo', '#logo', 45], ['profiles', '#profiles', 19], ['arcade', '#arcade', 32], ['app', '#app', 58], ['website', '#website', 32], ['this site', '#site', 45]]
 </script>
 
-<Seo title="Design" description="how giraê looks, and how this site got to look like this." image="/design/cards.jpg" />
+<Seo title="Design" description="things I have designed before" image="/design/cards.jpg" />
 
 {#snippet picture(id: string, src: string, alt: string, caption: string)}
   <figure {id}><img src="/design/{src}.jpg" {alt} width="1500" height="844" loading="lazy" /><figcaption><span>{caption}</span></figcaption></figure>
@@ -20,18 +20,22 @@
   <Lines class="phone rail" paths={phoneRail} viewBox="0 0 40 100" />
   <nav aria-label="on this page">{#each jumps as [name, href, y]}<a {href}><Note {y} />{name}</a>{/each}</nav>
   <div class="grid">
-    <div class="text"><h1 class="doto"><span>design</span></h1><p><span>how giraê looks, and how this site got to look like this.</span></p></div>
+    <div class="text"><h1 class="doto"><span>design</span></h1><p><span>things I have designed before.</span></p></div>
     <section aria-label="giraê">
       <div class="text about">
         <img src={data.icon} alt="" width="52" height="52" />
         <h2 class="doto"><span>giraê</span></h2>
-        <p><span>a card-collecting game that lives in telegram and discord. the look is a hand-drawn arcade: thick outlines, loud pinks and a pile of cards that have nothing to do with each other.</span></p>
+        <p><span>a card-collecting game that lives in telegram and discord. the look is a hand-drawn arcade: thick outlines, loud pinks and a pile of cards that have nothing to do with each other. the design language is based off works from ochiai shohei, terry johnson, neodadaism, etc. if I had to pick a sound for giraê, it would be wallsocket by underscores.</span></p>
         <a class="more" href={data.project ?? 'https://girae.io'}><span>{data.project ? 'read about the project' : 'visit girae.io'}</span></a>
       </div>
       {@render picture('logo', 'cards', 'the giraê logo over a wall of cards', 'the logo, over a few of the 26 thousand cards')}
-      {@render picture('profiles', 'perfis', 'giraê profiles in several colors', 'profiles. players pick the color, the background and a favorite card')}
+      {@render picture('profiles', 'perfis', 'giraê profiles in several colors', 'profiles. players pick the color, the background, a favorite card, and much more')}
       {@render picture('arcade', 'fliperama', 'a pink arcade machine surrounded by cards', 'the arcade machine you spin')}
       {@render picture('app', 'produto', 'a giraê profile next to the collection app', 'a profile next to the collection app')}
+      <figure id="website">
+        <picture><source media="(prefers-color-scheme: dark)" srcset="/design/girae-dark.jpg" /><img src="/design/girae-light.jpg" alt="the girae.io front page, with the words pull the lever next to a pink arcade machine" width="1500" height="844" loading="lazy" /></picture>
+        <figcaption><span>the front page of <a class="more" href="https://girae.io">girae.io</a></span></figcaption>
+      </figure>
     </section>
     <section id="site" aria-label="this site">
       <figure class="home">
@@ -40,8 +44,8 @@
       </figure>
       <div class="text">
         <h2 class="doto"><span>this site</span></h2>
-        <p><span>five staff lines start at the top, get tangled around whatever album is playing, and straighten out into the list of projects.</span></p>
-        <p><span>the cover is shrunk to 64 by 64 pixels, and every pixel becomes a dot.</span></p>
+        <p><span>five staff lines start at the top, get tangled around whatever album is playing, and straighten out into the list of projects. conceptually, this is supposed to represent how music flows through me - thoughts start flat and organized like the staff, but with the music they get tangled, messy, more creative, and they result in the projects section.</span></p>
+        <p><span>the cover is shrunk to 64 by 64 pixels, and every pixel becomes a dot. it's supposed to match the header titles across the website, which use doto.</span></p>
       </div>
     </section>
   </div>
@@ -69,6 +73,7 @@
   #profiles { grid-column: 1 / 8; }
   #arcade { grid-column: 8 / 13; }
   #app { grid-column: 3 / 13; }
+  #website { grid-column: 1 / 11; }
   .home { grid-column: 1 / 9; }
   @media (max-width: 1000px) {
     .sheet { padding-top: 58px; }
@@ -78,5 +83,9 @@
     nav a { font-size: 15px; }
     .grid { gap: 48px; padding: 30px 20px 40px 58px; }
     section { display: flex; flex-direction: column; align-items: stretch; gap: 32px; }
+  }
+  @media (max-width: 420px) {
+    nav { padding: 0 10px 0 48px; }
+    nav a { font-size: 12.5px; }
   }
 </style>
