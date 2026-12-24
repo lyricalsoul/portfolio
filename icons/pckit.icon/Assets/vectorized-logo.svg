@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <title>Vectorized green mark</title>
+  <path fill="#28AA28" fill-rule="evenodd" d="
+    M 310,52
+    H 158
+    C 119.9,52 89,82.9 89,121
+    V 347
+    L 163,274
+    H 240
+    C 278.7,274 310,242.7 310,204
+    Z
+    M 163,126
+    H 237
+    V 200
+    H 163
+    Z
+  "/>
+</svg>
