@@ -1,7 +1,7 @@
 ---
 share: true
-title: "Lab"
-summary: "unlisted scratch project, reachable directly but not shown in any listing"
+title: Lab
+summary: unlisted scratch project, reachable directly but not shown in any listing
 hidden: true
 ---
 
