@@ -1,8 +1,9 @@
 ---
 share: true
-title: "scrobblrr support"
-summary: "need help with scrobblrr? here's where to find me"
-redirects: ["/scrobblrr/support"]
+title: scrobblrr support
+summary: need help with scrobblrr? here's where to find me
+redirects:
+  - /scrobblrr/support
 ---
 
 something broken, confusing or missing? let me know.

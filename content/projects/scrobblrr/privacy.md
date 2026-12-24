@@ -1,8 +1,9 @@
 ---
 share: true
-title: "Scrobblrr Privacy Policy"
-summary: "How the Scrobblrr app collects, uses and shares your data"
-redirects: ["/scrobblrr/privacy"]
+title: Scrobblrr Privacy Policy
+summary: How the Scrobblrr app collects, uses and shares your data
+redirects:
+  - /scrobblrr/privacy
 ---
 
 Last updated: November 2, 2026

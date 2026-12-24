@@ -1,7 +1,7 @@
 ---
 share: true
-title: "A Night to Report / A Tale on Script Kiddies"
-summary: "Malware on Discord - have you gotten it?"
+title: A Night to Report / A Tale on Script Kiddies
+summary: Malware on Discord - have you gotten it?
 date: 2026-07-15
 image: "[[pasted-image-20260715025808-1.png]]"
 ---
