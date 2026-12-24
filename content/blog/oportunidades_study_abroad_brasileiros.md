@@ -1,7 +1,7 @@
 ---
 share: true
-title: "Contribuindo para a fuga de cérebros"
-summary: "Bolsas e programas para fazer a graduação no exterior"
+title: Contribuindo para a fuga de cérebros
+summary: Bolsas e programas para fazer a graduação no exterior
 date: 2026-06-16
 hidden: true
 ---
@@ -11,47 +11,47 @@ Vale a pena conhecer: [Borderless](https://borderless.so/pt), uma plataforma vol
 ## Lista de países
 
 **Japão**
-- [MEXT](#mext)
+- [MEXT](oportunidades_study_abroad_brasileiros.md##mext)
 
 **Hungria**
-- [Stipendium Hungaricum](#stipendium-hungaricum)
+- [Stipendium Hungaricum](oportunidades_study_abroad_brasileiros.md##stipendium-hungaricum)
 
 **Turquia**
-- [Türkiye Bursları](#türkiye-bursları)
+- [Türkiye Bursları](oportunidades_study_abroad_brasileiros.md##t%C3%BCrkiye-burslar%C4%B1)
 
 **Coreia do Sul**
-- [GKS-U (Global Korea Scholarship)](#gks-u-global-korea-scholarship)
+- [GKS-U (Global Korea Scholarship)](oportunidades_study_abroad_brasileiros.md##gks-u-global-korea-scholarship)
 
 **China**
-- [CSC (Chinese Government Scholarship)](#csc-chinese-government-scholarship)
+- [CSC (Chinese Government Scholarship)](oportunidades_study_abroad_brasileiros.md##csc-chinese-government-scholarship)
 
 **Holanda**
-- [Orange Tulip Scholarship](#orange-tulip-scholarship)
+- [Orange Tulip Scholarship](oportunidades_study_abroad_brasileiros.md##orange-tulip-scholarship)
 
 **Israel**
-- [Tel Aviv University (Brazilian Scholarship Fund)](#tel-aviv-university-brazilian-scholarship-fund)
+- [Tel Aviv University (Brazilian Scholarship Fund)](oportunidades_study_abroad_brasileiros.md##tel-aviv-university-brazilian-scholarship-fund)
 
 **Espanha**
-- [Universidade de Jaén — Becas de Atracción del Talento](#universidade-de-jaén--becas-de-atracción-del-talento)
+- [Universidade de Jaén — Becas de Atracción del Talento](oportunidades_study_abroad_brasileiros.md##universidade-de-ja%C3%A9n--becas-de-atracci%C3%B3n-del-talento)
 
 **Itália**
-- [DSU (Diritto allo Studio Universitario)](#dsu-diritto-allo-studio-universitario)
+- [DSU (Diritto allo Studio Universitario)](oportunidades_study_abroad_brasileiros.md##dsu-diritto-allo-studio-universitario)
 
 **Estados Unidos**
-- [Fundação Estudar — PREP Program](#fundação-estudar--prep-program)
-- [EducationUSA — Oportunidades Acadêmicas](#educationusa--oportunidades-acadêmicas)
-- [Somos LALA — Colocação Universitária](#somos-lala--colocação-universitária)
+- [Fundação Estudar — PREP Program](oportunidades_study_abroad_brasileiros.md##funda%C3%A7%C3%A3o-estudar--prep-program)
+- [EducationUSA — Oportunidades Acadêmicas](oportunidades_study_abroad_brasileiros.md##educationusa--oportunidades-acad%C3%AAmicas)
+- [Somos LALA — Colocação Universitária](oportunidades_study_abroad_brasileiros.md##somos-lala--coloca%C3%A7%C3%A3o-universit%C3%A1ria)
 
 **Américas e Europa (multidestino)**
-- [Go BRASA — Mentoria BRASA Pré](#go-brasa--mentoria-brasa-pré)
+- [Go BRASA — Mentoria BRASA Pré](oportunidades_study_abroad_brasileiros.md##go-brasa--mentoria-brasa-pr%C3%A9)
 
 **Pós-graduação** (fora do escopo de graduação, bônus)
-- [Espanha — Fundación Carolina](#fundación-carolina)
-- [Erasmus Mundus](#erasmus-mundus)
+- [Espanha — Fundación Carolina](oportunidades_study_abroad_brasileiros.md##fundaci%C3%B3n-carolina)
+- [Erasmus Mundus](oportunidades_study_abroad_brasileiros.md##erasmus-mundus)
 
 **Casos especiais** (sem bolsa formal de graduação)
-- [Argentina](#argentina)
-- [Chile](#chile)
+- [Argentina](oportunidades_study_abroad_brasileiros.md##argentina)
+- [Chile](oportunidades_study_abroad_brasileiros.md##chile)
 
 ---
 
