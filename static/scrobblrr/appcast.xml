@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+    <channel>
+      <title>Scrobblrr Changelog</title>
+      <item>
+        <title>Scrobblrr 1.2.2</title>
+        <sparkle:version>6</sparkle:version>
+        <sparkle:shortVersionString>1.2.2</sparkle:shortVersionString>
+        <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+        <description><![CDATA[
+          <p>What's new in Scrobblrr 1.2.2:</p>
+          <ul>
+            <li><strong>Your Music:</strong> Now playing and your recent history live together on one page, with a fresh look.</li>
+            <li><strong>Love tracks:</strong> Love or unlove anything you're playing or have played, right from the app or the menu bar.</li>
+            <li><strong>Listening widget:</strong> See what you're scrobbling and what you played recently on your desktop, and love tracks from the widget.</li>
+            <li><strong>Rule assistant:</strong> Describe a correction in plain words and Scrobblrr writes the rule for you. The correction editor has been redesigned too.</li>
+            <li>Paused tracks now show as paused instead of disappearing.</li>
+          </ul>
+          <p>Improvements and fixes</p>
+          <ul>
+            <li>Scrobbles and loves made while offline are never lost. They wait as long as needed and send as soon as you're back online, and a banner shows when some are waiting.</li>
+            <li>Discord shows the right progress when you pause, resume or skip ahead, shows tracks without artwork, and recovers when Discord drops a cover.</li>
+            <li>Turning Discord or "Show what's playing on other devices" on or off takes effect immediately.</li>
+            <li>Play counts update right after a scrobble.</li>
+            <li>When another app takes over what's playing, Scrobblrr no longer keeps the last Music track stuck as playing.</li>
+            <li>Plays resumed after a pause are dated from when you started listening again.</li>
+            <li>Album artist credits are sent correctly for collaborations.</li>
+            <li>Faster track changes, smaller artwork downloads, and lighter skipping.</li>
+            <li>Context menus on history items are back.</li>
+          </ul>
+          <p>On iPhone, get Scrobblrr on the App Store: <a href="https://apps.apple.com/app/scrobblrr/id6781907875">https://apps.apple.com/app/scrobblrr/id6781907875</a></p>
+        ]]></description>
+        <enclosure
+          url="https://github.com/lyricalsoul/Scrobblrr/releases/download/1.2.2/Scrobblrr.zip"
+          sparkle:edSignature="palkQQa2AtlrpBGoxkqWv4PSruE84qpp6SOMVVsEbjoeh7v74qmfAp/KijAHmgVmRyX1xzQ/K9W9AjSRPKdXBw==" length="8615277"
+          type="application/octet-stream" />
+      </item>
+      <item>
+        <title>Scrobblrr 1.2</title>
+        <sparkle:version>4</sparkle:version>
+        <sparkle:shortVersionString>1.2</sparkle:shortVersionString>
+        <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+        <description><![CDATA[
+          <p>Scrobblrr 1.2 is here with improvements to reliability.</p>
+          <ul>
+            <li><strong>Replays count:</strong> Going back to the start of a track after it was scrobbled now scrobbles it again, even if you rewound while paused.</li>
+            <li><strong>No more double scrobbles:</strong> If the music player briefly drops out mid-song, the same play is no longer scrobbled twice.</li>
+            <li><strong>Faster launch:</strong> Scrobblrr no longer rewrites your Last.fm credentials to the keychain every time it starts.</li>
+            <li><strong>Various fixes:</strong> Fixed the spelling of the app name in a few places, plus smaller stability improvements.</li>
+          </ul>
+          <p>On iPhone, get Scrobblrr on the App Store: <a href="https://apps.apple.com/app/scrobblrr/id6781907875">https://apps.apple.com/app/scrobblrr/id6781907875</a></p>
+        ]]></description>
+        <enclosure
+          url="https://github.com/lyricalsoul/Scrobblrr/releases/download/1.2/Scrobblrr.zip"
+          sparkle:edSignature="o/b+UyjAj4RAKY8n6HxacKex9ygmGZwNgI1ct3TPzTBkymfJOYxA078z+e65IV0u1eAAgz5z1I1m5ztMzI5zCA==" length="7603964"
+          type="application/octet-stream" />
+      </item>
+      <item>
+        <title>Scrobblrr 1.1</title>
+        <sparkle:version>3</sparkle:version>
+        <sparkle:shortVersionString>1.1</sparkle:shortVersionString>
+        <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+        <description><![CDATA[
+          <p>Scrobblrr 1.1 is here!</p>
+          <ul>
+            <li><strong>Faster and lighter:</strong> Performance optimizations across the app, and a more efficient animated backdrop.</li>
+            <li><strong>Better layout on iPhone Duo:</strong> The interface now adapts properly to the foldable's screen.</li>
+            <li><strong>Number formatting:</strong> Scrobble counts now show with proper digit grouping for your locale.</li>
+          </ul>
+          <p>For iOS, join the TestFlight group: <a href="https://testflight.apple.com/join/tAWM91xV">https://testflight.apple.com/join/tAWM91xV</a></p>
+        ]]></description>
+        <enclosure
+          url="https://github.com/lyricalsoul/Scrobblrr/releases/download/1.1/Scrobblrr.zip"
+          sparkle:edSignature="9MrZwRLXCFAgr6k74uF2PhFpd0xIPbhxCXpD+Q46dNnH+iLrVzNE2U1UY/NOaWF/1nMOAx2vTPZh68e/zb47Cg==" length="7509606"
+          type="application/octet-stream" />
+      </item>
+      <item>
+        <title>Scrobblrr 1.0-rc3</title>
+        <sparkle:version>2</sparkle:version>
+        <sparkle:shortVersionString>1.0-rc3</sparkle:shortVersionString>
+        <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+        <description><![CDATA[
+          <p>This is the third release candidate for Scrobblrr!</p>
+          <ul>
+            <li><strong>Cross-device presence:</strong> Scrobblrr can now show what you're listening to across your devices. Listen on iPhone, have it show on Discord.</li>
+            <li><strong>Collage generation fix:</strong> Fixed an issue where collage generation was not working. Oops.</li>
+            <li><strong>Misc enhancements:</strong> Various smaller fixes and improvements throughout the app.</li>
+          </ul>
+          <p>For iOS, join the TestFlight group: <a href="https://testflight.apple.com/join/tAWM91xV">https://testflight.apple.com/join/tAWM91xV</a></p>
+        ]]></description>
+        <enclosure
+          url="https://github.com/lyricalsoul/Scrobblrr/releases/download/1.0-rc3/Scrobblrr.zip"
+          sparkle:edSignature="Ns15iVP4kpRm+v44rrOS0iECB6v22qgrQFbaWaGjvLpNHfm814QiIcykDaTZ0wOu+dX2ki8D5AaDO1be1kmZAg==" length="5807180"
+          type="application/octet-stream" />
+      </item>
+      <item>
+        <title>Scrobblrr 1.0-rc2</title>
+        <sparkle:version>1</sparkle:version>
+        <sparkle:shortVersionString>1.0-rc2</sparkle:shortVersionString>
+        <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+        <description><![CDATA[
+          <p>This is the second release candidate for Scrobblrr!</p>
+          <ul>
+            <li><strong>Discord Rich Presence support:</strong> on macOS, Scrobblrr will automatically broadcast what you are listening to. This can be turned off on the app settings (⌘ + ,)</li>
+            <li><strong>Faster updates to last.fm:</strong> Less time waiting for the app to fetch track info from last.fm</li>
+            <li><strong>Stable image generation service:</strong> The collage section now uses a shiny, brand-new Musicorum server for faster collage generation. Yay!</li>
+            <li><strong>Sparkle updates:</strong> Updating Scrobblrr is now super easy - we are using Sparkle, a pretty sweet update framework.</li>
+          </ul>
+          <p>For iOS, join the TestFlight group: <a href="https://testflight.apple.com/join/tAWM91xV">https://testflight.apple.com/join/tAWM91xV</a></p>
+        ]]></description>
+        <enclosure
+          url="https://github.com/lyricalsoul/Scrobblrr/releases/download/1.0-rc2/Scrobblrr.zip"
+          sparkle:edSignature="TLxt6qlm5OnyW5w+X5SNMQHSbeWWQi8F2K7FQu6JfQ3gJVIlUNTCCTBM/yD0SBpgJ3wvbN2lMbEVQndHDZuzBw=="
+          length="5727635"
+          type="application/octet-stream" />
+      </item>
+    </channel>
+</rss>

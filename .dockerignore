@@ -1,0 +1,10 @@
+node_modules
+build
+.svelte-kit
+.git
+.env*
+.idea
+.claude
+**/.obsidian
+docs
+*.log

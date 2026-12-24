@@ -1,0 +1,6 @@
+# what Dokploy runs; .env there holds FM_API_KEY
+services:
+  app:
+    image: ghcr.io/lyricalsoul/portfolio:main
+    pull_policy: always
+    env_file: .env

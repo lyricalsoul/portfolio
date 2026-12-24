@@ -1,0 +1,63 @@
+{
+  "features" : [
+    "refractivity"
+  ],
+  "fill" : {
+    "linear-gradient" : [
+      "display-p3:0.99776,0.99336,1.00000,1.00000",
+      "display-p3:0.96691,0.86746,0.96783,1.00000"
+    ]
+  },
+  "groups" : [
+    {
+      "blur-material" : 1,
+      "layers" : [
+        {
+          "hidden" : false,
+          "image-name" : "j-4-controls.svg",
+          "name" : "j-4-controls"
+        },
+        {
+          "image-name" : "j-3-cabinet.svg",
+          "name" : "j-3-cabinet"
+        },
+        {
+          "image-name" : "j-2-london.svg",
+          "name" : "j-2-london"
+        },
+        {
+          "image-name" : "j-1c-flag-red.svg",
+          "name" : "j-1c-flag-red"
+        },
+        {
+          "image-name" : "j-1b-flag-white.svg",
+          "name" : "j-1b-flag-white"
+        },
+        {
+          "image-name" : "j-1a-flag-blue.svg",
+          "name" : "j-1a-flag-blue"
+        }
+      ],
+      "refractivity" : {
+        "depth" : 1,
+        "enabled" : true,
+        "strength" : 0.644765625
+      },
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "specular" : true,
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.3
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "circles" : [
+      "watchOS"
+    ],
+    "squares" : "shared"
+  }
+}
