@@ -1,5 +1,5 @@
 ---
-share: false
+share: true
 title: Lipslap
 summary: a 2D image and video generator written in rust, with direct bindings to skia
 github: https://github.com/lyricalsoul/lipslap
