@@ -4,7 +4,7 @@
   "scripts": {
     "dev": "vite dev --port 5793",
     "build": "vite build",
-    "start": "node build",
+    "start": "node --env-file-if-exists=.env build",
     "check": "svelte-kit sync && svelte-check",
     "test": "bun test src"
   },
