@@ -2,7 +2,7 @@ import { dev } from '$app/env'
 import { loadContent } from './content'
 
 // real addresses that aren't notes, so a redirect can never be shadowed by them
-const reserved = ['/blog', '/projects', '/design', '/rss', '/sitemap.xml', '/robots.txt', '/api/playing', '/scrobblrr/appcast.xml', '/resume.docx', '/resume-pt.docx']
+const reserved = ['/blog', '/projects', '/design', '/rss', '/sitemap.xml', '/robots.txt', '/api/playing', '/scrobblrr/appcast.xml']
 
 function load() {
   const { pages, redirects } = loadContent('content', reserved)
